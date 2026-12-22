@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 //! Zero-dependency RGBA PNG encoder & Base64 encoder for native icon data URLs.
 
 const B64_TABLE: &[u8; 64] =

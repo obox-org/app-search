@@ -7,7 +7,9 @@
 mod platform;
 mod png_b64;
 
-use obox_ext_sdk::{obox_extension, ExtensionContext, OboxApi, SearchProviderRegistration};
+use obox_ext_sdk::{
+    ExtensionContext, OboxApi, OboxHostVTable, SearchProviderRegistration, OBOX_EXT_ABI_VERSION,
+};
 use platform::{
     discover_installed_apps, extract_app_icon_data_url, launch_app_native, DiscoveredApp,
 };
@@ -417,7 +419,36 @@ fn on_deactivate() {
     }
 }
 
-obox_extension!(on_activate, on_deactivate);
+#[no_mangle]
+pub extern "C" fn obox_ext_abi_version() -> u32 {
+    OBOX_EXT_ABI_VERSION
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn activate(
+    ctx_json: *const std::os::raw::c_char,
+    vtable: OboxHostVTable,
+) -> *mut std::os::raw::c_char {
+    unsafe { obox_ext_sdk::dispatch_activate(ctx_json, vtable, on_activate) }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn deactivate() -> *mut std::os::raw::c_char {
+    unsafe { obox_ext_sdk::dispatch_deactivate(on_deactivate) }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn obox_ext_invoke_command(
+    cmd_id: *const std::os::raw::c_char,
+    args_json: *const std::os::raw::c_char,
+) -> *mut std::os::raw::c_char {
+    unsafe { obox_ext_sdk::dispatch_invoke_command(cmd_id, args_json) }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn obox_ext_free_string(ptr: *mut std::os::raw::c_char) {
+    unsafe { obox_ext_sdk::free_c_string(ptr) };
+}
 
 #[cfg(test)]
 mod tests {
