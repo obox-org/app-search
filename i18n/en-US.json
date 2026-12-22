@@ -1,0 +1,7 @@
+{
+  "ext.name": "App Search",
+  "ext.desc": "Search-box-only native Rust launcher extension for installed applications with real icons and paths.",
+  "provider.title": "Apps",
+  "provider.placeholder": "Type an application name to search & launch, or > for commands...",
+  "cmd.refresh": "Refresh Installed Applications Index"
+}

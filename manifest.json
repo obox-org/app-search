@@ -1,0 +1,34 @@
+{
+  "id": "app-search.community",
+  "name": "%ext.name%",
+  "author": "community",
+  "publisher": "community",
+  "version": "1.0.0",
+  "description": "%ext.desc%",
+  "icon": "AppWindow",
+  "category": "utilities",
+  "runtime": "rust",
+  "target": "win32-x64",
+  "defaultInstalled": false,
+  "contributes": {
+    "commands": [
+      {
+        "command": "appSearch.refresh",
+        "title": "%cmd.refresh%",
+        "category": "%ext.name%",
+        "icon": "RefreshCw"
+      }
+    ],
+    "searchProviders": [
+      {
+        "id": "app-search.provider",
+        "title": "%provider.title%",
+        "placeholder": "%provider.placeholder%",
+        "searchCommand": "appSearch.search",
+        "openCommand": "appSearch.launch",
+        "revealCommand": "appSearch.reveal",
+        "priority": 200
+      }
+    ]
+  }
+}
